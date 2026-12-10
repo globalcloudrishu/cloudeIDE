@@ -1,0 +1,16 @@
+.git
+.gitignore
+node_modules
+frontend/node_modules
+frontend/.next
+backend/.venv
+backend/**/__pycache__
+backend/.pytest_cache
+backend/*.db
+.env
+.env.*
+*.pem
+*.key
+infra
+README.md
+DEPLOYMENT.md

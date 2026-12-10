@@ -1,0 +1,27 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+backend/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases & test artifacts
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+*.pem
+*.key
+*.crt
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

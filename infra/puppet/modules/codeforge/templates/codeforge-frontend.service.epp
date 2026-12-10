@@ -1,0 +1,17 @@
+[Unit]
+Description=CodeForge Next.js Frontend Server
+After=network.target codeforge-api.service
+
+[Service]
+Type=simple
+User=codeforge
+Group=codeforge
+WorkingDirectory=/opt/codeforge/frontend
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

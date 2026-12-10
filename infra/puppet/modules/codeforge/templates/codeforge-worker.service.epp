@@ -1,0 +1,17 @@
+[Unit]
+Description=CodeForge Isolated Docker Execution Worker
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=codeforge
+Group=codeforge
+WorkingDirectory=/opt/codeforge/backend
+EnvironmentFile=/etc/codeforge/backend.env
+ExecStart=/opt/codeforge/backend/.venv/bin/uvicorn worker.app:app --host 127.0.0.1 --port 8001 --workers 1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+<% | String $server_name | -%>
+<VirtualHost *:80>
+    ServerName <%= $server_name %>
+
+    ProxyPreserveHost On
+    ProxyRequests Off
+
+    # Security headers
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict FastAPI interactive OpenAPI/Swagger endpoints in production
+    <LocationMatch "^/api/v1/(docs|redoc|openapi\.json)">
+        Require all denied
+    </LocationMatch>
+
+    # FastAPI Backend API
+    ProxyPass /api/ http://127.0.0.1:8000/api/
+    ProxyPassReverse /api/ http://127.0.0.1:8000/api/
+
+    # Next.js Frontend Application (includes /docs user documentation)
+    ProxyPass / http://127.0.0.1:3000/
+    ProxyPassReverse / http://127.0.0.1:3000/
+
+    ErrorLog ${APACHE_LOG_DIR}/codeforge-error.log
+    CustomLog ${APACHE_LOG_DIR}/codeforge-access.log combined
+</VirtualHost>
