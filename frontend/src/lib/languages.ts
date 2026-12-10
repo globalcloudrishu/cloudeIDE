@@ -28,34 +28,7 @@ export const SUPPORTED_LANGUAGES: Record<LanguageId, LanguageMeta> = {
     dockerImage: "python:3.12-slim",
     compiled: false,
     accentColor: "#5B9DFF",
-    starterCode: `from dataclasses import dataclass
-
-
-@dataclass
-class Task:
-    name: str
-    duration_ms: int
-
-
-def summarize_pipeline(tasks: list[Task]) -> None:
-    total = sum(task.duration_ms for task in tasks)
-    print(f"CodeForge Pipeline Summary ({len(tasks)} steps)")
-    print("-" * 42)
-    for idx, task in enumerate(tasks, start=1):
-        share = (task.duration_ms / total) * 100
-        print(f"{idx}. {task.name:<22} {task.duration_ms:>4} ms ({share:5.1f}%)")
-    print("-" * 42)
-    print(f"Total runtime: {total} ms")
-
-
-if __name__ == "__main__":
-    steps = [
-        Task("Lex & Parse", 14),
-        Task("Sandbox Mount", 28),
-        Task("Isolated Execution", 64),
-    ]
-    summarize_pipeline(steps)
-`,
+    starterCode: "",
   },
   c: {
     id: "c",
@@ -69,27 +42,7 @@ if __name__ == "__main__":
     dockerImage: "codeforge-c:latest",
     compiled: true,
     accentColor: "#929AAA",
-    starterCode: `#include <stdio.h>
-#include <stdint.h>
-
-static uint64_t fibonacci(unsigned int n) {
-    uint64_t a = 0, b = 1;
-    for (unsigned int i = 0; i < n; i++) {
-        uint64_t next = a + b;
-        a = b;
-        b = next;
-    }
-    return a;
-}
-
-int main(void) {
-    printf("Fibonacci sequence (0..12)\\n");
-    for (unsigned int i = 0; i <= 12; i++) {
-        printf("F(%2u) = %llu\\n", i, (unsigned long long)fibonacci(i));
-    }
-    return 0;
-}
-`,
+    starterCode: "",
   },
   cpp: {
     id: "cpp",
@@ -103,27 +56,7 @@ int main(void) {
     dockerImage: "codeforge-cpp:latest",
     compiled: true,
     accentColor: "#8B7CFF",
-    starterCode: `#include <algorithm>
-#include <iostream>
-#include <numeric>
-#include <vector>
-
-int main() {
-    std::vector<int> latencies = {42, 19, 31, 27, 54, 22, 38};
-    std::sort(latencies.begin(), latencies.end());
-
-    const double sum = std::accumulate(latencies.begin(), latencies.end(), 0.0);
-    const double mean = sum / static_cast<double>(latencies.size());
-    const int p95 = latencies[static_cast<size_t>(latencies.size() * 0.95) - 1];
-
-    std::cout << "Latency Distribution (ms)\\n";
-    std::cout << "Samples : " << latencies.size() << "\\n";
-    std::cout << "Min     : " << latencies.front() << " ms\\n";
-    std::cout << "Mean    : " << mean << " ms\\n";
-    std::cout << "P95     : " << p95 << " ms\\n";
-    return 0;
-}
-`,
+    starterCode: "",
   },
   java: {
     id: "java",
@@ -137,27 +70,7 @@ int main() {
     dockerImage: "codeforge-java:latest",
     compiled: true,
     accentColor: "#E9B45D",
-    starterCode: `import java.util.List;
-
-public class Main {
-    record ServiceNode(String name, String region, boolean healthy) {}
-
-    public static void main(String[] args) {
-        List<ServiceNode> nodes = List.of(
-            new ServiceNode("api-gateway", "us-east-1", true),
-            new ServiceNode("worker-pool-01", "us-east-1", true),
-            new ServiceNode("worker-pool-02", "us-east-1", true)
-        );
-
-        long healthyCount = nodes.stream().filter(ServiceNode::healthy).count();
-        System.out.printf("Cluster Status: %d/%d nodes operational%n", healthyCount, nodes.size());
-        for (ServiceNode node : nodes) {
-            System.out.printf(" - %-16s [%s] %s%n",
-                node.name(), node.region(), node.healthy() ? "READY" : "DEGRADED");
-        }
-    }
-}
-`,
+    starterCode: "",
   },
   javascript: {
     id: "javascript",
@@ -171,21 +84,7 @@ public class Main {
     dockerImage: "codeforge-node:latest",
     compiled: false,
     accentColor: "#35C98A",
-    starterCode: `const benchmarks = [
-  { runtime: "Python 3.12", coldStartMs: 44, memoryMb: 28 },
-  { runtime: "Node.js 20", coldStartMs: 31, memoryMb: 34 },
-  { runtime: "GCC 13", coldStartMs: 12, memoryMb: 8 },
-  { runtime: "OpenJDK 21", coldStartMs: 89, memoryMb: 64 },
-];
-
-console.log("CodeForge Runtime Telemetry");
-console.log("=".repeat(44));
-for (const entry of benchmarks) {
-  console.log(
-    \`\${entry.runtime.padEnd(14)} | start: \${String(entry.coldStartMs).padStart(3)}ms | mem: \${entry.memoryMb}MB\`
-  );
-}
-`,
+    starterCode: "",
   },
 };
 

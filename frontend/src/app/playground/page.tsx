@@ -266,6 +266,14 @@ function PlaygroundWorkspaceInner() {
 
   const handleRun = useCallback(async () => {
     if (isRunning || !activeFile) return;
+    if (!activeFile.sourceCode.trim()) {
+      notify({
+        variant: "warning",
+        title: "Editor is empty",
+        description: "Write some code before executing.",
+      });
+      return;
+    }
     setIsRunning(true);
     setExecutionError(null);
 
